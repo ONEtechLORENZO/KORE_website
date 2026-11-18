@@ -4134,7 +4134,7 @@ html.theme-dark .top #home-btn:hover,html.theme-dark .top #why3-btn:hover,html.t
 /* v179 — animazione d'ingresso: la K si costruisce, diventa il logo e compaiono le lettere ORE.
    Gira 2,86 volte piu' veloce dell'originale: 3,5 s di animazione + 0,5 s di dissolvenza = 4 s.
    Un tocco la salta. Parte una volta sola per scheda del browser (il refresh e il cambio
-   lingua non la ripetono) e riparte quando si clicca Home o il logo K in alto. */
+   lingua non la ripetono); cliccare Home o il logo K in alto non la fa ripartire. */
 (function(){
  var box=document.getElementById('kore-intro');if(!box)return;
  var seen=false;try{seen=sessionStorage.getItem('kore-intro-seen')==='1';sessionStorage.setItem('kore-intro-seen','1')}catch(e){}
@@ -4293,8 +4293,7 @@ html.theme-dark .top #home-btn:hover,html.theme-dark .top #why3-btn:hover,html.t
  box.addEventListener('click',finish);
  addEventListener('keydown',function(e){if(e.key==='Escape')finish()});
  window.__koreIntro=start;
- /* Home e logo K: l'ingresso riparte (i loro clic restano gli stessi, si aggiunge solo questo) */
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#home-btn,#brand-home');if(b)start()});
+ /* Home e logo K non la ripetono: si vede solo all'arrivo sul sito */
  if(seen)box.hidden=true;else start();
 })();
 </script>
