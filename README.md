@@ -68,7 +68,7 @@ Web root = radice del repository. Si pubblicano questi file e cartelle:
 
 | Percorso | URL | Cosa contiene |
 |---|---|---|
-| `index.html` | `/` | pagina **"coming soon"** (il sito è nascosto dietro questa pagina) con il pulsante "Per saperne di più" |
+| `index.html` | `/` | pagina **"coming soon"** (il sito è nascosto dietro questa pagina) con il conto alla rovescia al 3 dicembre 2026 (00:00 ora italiana), il pulsante "Per saperne di più" e il pulsante "Registrati all’evento" (porta a `https://www.otech.one/evento/`, in una nuova scheda) |
 | `sito.html` | `/sito.html` | il **sito completo** (tutte le pagine, stili e script in un unico file) |
 | `richiedi-demo/` | `/richiedi-demo/` | solo il modulo di richiesta demo; carica `/sito.html` in un iframe, quindi `sito.html` deve essere pubblicato |
 | `acquista/` | `/acquista/` | percorso d'acquisto (build di `kore-react`) |
@@ -163,7 +163,7 @@ Dominio e indirizzo definitivo della home: `https://kore-hub.otech.one/`. Tutti 
 **`robots.txt` e `sitemap.xml`:** non bloccare in `robots.txt` le pagine `noindex`, altrimenti Google non legge il `noindex`.
 La sitemap elenca solo la home; aggiornare `<lastmod>` quando cambia in modo importante.
 
-### Checklist il giorno del lancio (20 novembre 2026)
+### Checklist il giorno del lancio (3 dicembre 2026)
 
 1. Rinominare `sito.html` in `index.html` (la coming soon viene sostituita) e aggiornare l'iframe di `richiedi-demo/` (vedi sopra).
 2. Aggiornare `<lastmod>` in `sitemap.xml`.
