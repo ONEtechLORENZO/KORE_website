@@ -42,6 +42,8 @@ ARCHIVE_TEXT = [
 # registro delle modifiche, dalla piu' recente: (data, descrizione)
 # data di pubblicazione dell'aggiornamento della pagina "Uso dell'AI in KORE"
 USO_AI_DATE = '21 ottobre 2026'
+# aggiornamento del 19 novembre 2026: conservazione dei contenuti da parte del fornitore del modello (sezione 02)
+USO_AI_DATE_2 = '19 novembre 2026'
 
 # DPA v1.1: data di pubblicazione da impostare quando l'avvocato approva (finche' resta il segnaposto, la v1.1 NON va pubblicata)
 DPA_V11_DATE = '21 ottobre 2026'
@@ -49,6 +51,8 @@ NOTE_DPA_V11 = ('Aggiornamento dell\'Allegato C: precisazione delle regioni di t
                 'monitoraggio anti-abuso del Sub-responsabile Cooabit. Nessun nuovo Sub-responsabile.')
 
 CHANGELOG = [
+ (USO_AI_DATE_2, 'Uso dell’AI in KORE: aggiornate le modalità di conservazione dei contenuti da parte del fornitore del modello '
+                 'nell’estrazione documentale.'),
  (DPA_V11_DATE, 'Data Processing Agreement v1.1: aggiornamento dell\'Allegato C (Sub-responsabile Cooabit). Nessun nuovo Sub-responsabile.'),
  (USO_AI_DATE, 'Uso dell’AI in KORE: aggiornati gli ambiti di utilizzo dell’AI, i fornitori dei modelli e i tempi di conservazione '
                'nell’estrazione documentale.'),
@@ -177,7 +181,8 @@ def sections(doc, v):
     return s, re.findall(r'<h2><i>\d+</i>(.*?)</h2>', s)
 
 
-CSS_V = __import__('hashlib').sha1(open(os.path.join(OUT, 'assets', 'legal.css'), 'rb').read()).hexdigest()[:10]
+# hash calcolato senza i ritorni a capo di Windows (CRLF), cosi' e' lo stesso su ogni computer
+CSS_V = __import__('hashlib').sha1(open(os.path.join(OUT, 'assets', 'legal.css'), 'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:10]
 
 
 def head(title, r, desc=''):

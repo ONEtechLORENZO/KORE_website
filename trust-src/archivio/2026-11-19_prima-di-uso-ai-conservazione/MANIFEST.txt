@@ -1,0 +1,8 @@
+Acquisizione: 2026-11-19 14:23:12 UTC da https://trust.kore-hub.otech.one
+Stato acquisito: pagine 'Uso dell'AI in KORE' e 'Registro delle modifiche' pubblicate prima delle modifiche del 19 novembre 2026.
+
+SHA-256:
+b5afad5fda64b2a0e5cca552280690572f0c56113975e8a74aab658515917c42 *registro-modifiche.html
+19b2489ee42c7548b7d1dfce3c0b8d36f1dd5b5ae0ac17ac280fed443651c7c8 *uso-ai.html
+7cb6a1e29758b9aa9310941e99b86206920d160ed0bc1d222323c0c33e8b21a9 *registro-modifiche.pdf
+b0f579bebee4994fca53de67a6503617dab3dd86de0c0bce00eb64f4eb2e49c6 *uso-ai.pdf
