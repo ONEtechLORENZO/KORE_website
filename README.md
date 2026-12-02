@@ -7,7 +7,7 @@ There is **no build step on the server**: you only copy folders.
 
 | # | Domain | Status | What it is | Deploy this folder as web root |
 |---|---|---|---|---|
-| **1** | **`kore-hub.otech.one`** | live | KORE website: "coming soon" page, full site, demo request, purchase flow | **repository root** — minus the excluded paths below |
+| **1** | **`kore-hub.otech.one`** | live | KORE website: full site (home), demo request, purchase flow | **repository root** — minus the excluded paths below |
 | **2** | **`trust.kore-hub.otech.one`** | live | KORE **Trust Center**: legal documents, sub-processors, security, version archive | **`trust/` only** |
 | — | `trustcenter.kore.otech.one` | **does not exist** (no DNS record, never live) | mentioned by mistake in early document drafts | **nothing to do — do not create it** |
 
@@ -51,7 +51,7 @@ Non hanno link tra loro e non condividono file: ognuno ha la propria cartella ra
 
 | Sito | Dominio | Cartella da pubblicare (web root) | Cosa contiene |
 |---|---|---|---|
-| **1. Sito KORE** | `kore-hub.otech.one` | **la radice del repository** (`/`) | pagina "coming soon", sito completo, richiesta demo, percorso d'acquisto |
+| **1. Sito KORE** | `kore-hub.otech.one` | **la radice del repository** (`/`) | sito completo (home), richiesta demo, percorso d'acquisto |
 | **2. Trust Center** | `trust.kore-hub.otech.one` | **solo la cartella `trust/`** | documenti legali e privacy, sub-responsabili, sicurezza, archivio versioni |
 | (inesistente) | `trustcenter.kore.otech.one` | nessuna: il dominio non esiste e non va creato | citato per errore nelle prime bozze dei documenti |
 
@@ -68,9 +68,8 @@ Web root = radice del repository. Si pubblicano questi file e cartelle:
 
 | Percorso | URL | Cosa contiene |
 |---|---|---|
-| `index.html` | `/` | pagina **"coming soon"** (il sito è nascosto dietro questa pagina) con il conto alla rovescia al 3 dicembre 2026 (00:00 ora italiana), il pulsante "Per saperne di più" e il pulsante "Registrati all’evento" (porta a `https://www.otech.one/evento/`, in una nuova scheda) |
-| `sito.html` | `/sito.html` | il **sito completo** (tutte le pagine, stili e script in un unico file) |
-| `richiedi-demo/` | `/richiedi-demo/` | solo il modulo di richiesta demo; carica `/sito.html` in un iframe, quindi `sito.html` deve essere pubblicato |
+| `index.html` | `/` | il **sito completo** (tutte le pagine, stili e script in un unico file). Fino al 2 dicembre 2026 si chiamava `sito.html` e la home era la pagina "coming soon" (rimossa: resta nella storia di Git) |
+| `richiedi-demo/` | `/richiedi-demo/` | solo il modulo di richiesta demo; carica la home (`/#contatti`) in un iframe |
 | `acquista/` | `/acquista/` | percorso d'acquisto (build di `kore-react`) |
 | `Public/` | `/Public/...` | immagini, loghi e font usati dal sito |
 | `favicon.svg`, `favicon.ico`, `favicon-48.png`, `apple-touch-icon.png` | `/favicon.*`, `/apple-touch-icon.png` | icone del sito (scheda del browser, risultati di ricerca, iPhone) |
@@ -87,9 +86,9 @@ Web root = radice del repository. Si pubblicano questi file e cartelle:
 | `README.md`, `.gitattributes`, `.gitignore`, `.git/`, `*.zip` | file del repository |
 | `kore-k-animation.html`, `funzioni2-page.html` | pagine di prova, non collegate al sito |
 
-### Quando togliere la pagina "coming soon"
-Rinominare `sito.html` in `index.html` (sostituendo la pagina coming soon). Il modulo in `richiedi-demo/` punta a `/sito.html`: se il sito torna su `index.html`, aggiornare anche quel percorso.
-I tag SEO di `sito.html` sono già scritti per l'indirizzo finale (`https://kore-hub.otech.one/`): dopo il rinomino **non va cambiato nessun tag**. Il resto è nella checklist della sezione SEO qui sotto.
+### Pagina "coming soon" (rimossa il 2 dicembre 2026)
+Fatto: `sito.html` è stato rinominato in `index.html` (la pagina coming soon è stata tolta) e il modulo in `richiedi-demo/` ora carica `/#contatti`. Il vecchio indirizzo `/sito.html` non esiste più (404).
+I tag SEO della home erano già scritti per l'indirizzo finale (`https://kore-hub.otech.one/`): nessun tag è stato cambiato. Il resto è nella checklist della sezione SEO qui sotto.
 
 ### Aggiornare `acquista/`
 
@@ -154,8 +153,7 @@ Dominio e indirizzo definitivo della home: `https://kore-hub.otech.one/`. Tutti 
 
 | Cosa | Dove | Note |
 |---|---|---|
-| Titolo, descrizione, robots, canonical, Open Graph, Twitter, hreflang, dati strutturati (Organization, WebSite, Service, WebPage) | `<head>` di `sito.html` | Scritti per `https://kore-hub.otech.one/`, cioè per quando `sito.html` diventa `index.html`. Nel `<head>` c'è anche un piccolo script che, con `?lang=en`, porta titolo, descrizione, canonical e anteprime social in inglese (il testo della pagina viene tradotto nel DOM, il `<head>` no). |
-| Stessi tag per la fase "coming soon" | `<head>` di `index.html` | Verranno sostituiti dal rinomino. |
+| Titolo, descrizione, robots, canonical, Open Graph, Twitter, hreflang, dati strutturati (Organization, WebSite, Service, WebPage) | `<head>` di `index.html` | Scritti per `https://kore-hub.otech.one/`. Nel `<head>` c'è anche un piccolo script che, con `?lang=en`, porta titolo, descrizione, canonical e anteprime social in inglese (il testo della pagina viene tradotto nel DOM, il `<head>` no). |
 | Immagine di anteprima social 1200×630 | `Public/og-image.png` | Usata da LinkedIn, WhatsApp, Slack, X. |
 | Pagine **non** indicizzate (`noindex`) | `richiedi-demo/`, `acquista/` | Sono passi del percorso, non pagine da trovare su Google. Per `acquista/` il tag sta in `kore-react/index.html` (sorgente) **e** in `acquista/index.html` (build): se si rigenera la build resta. Per indicizzare `acquista/` basta togliere la riga `<meta name="robots" content="noindex,follow">`. |
 | Trust Center | dominio separato | Resta `noindex` (documenti contrattuali con indirizzi permanenti). |
@@ -185,5 +183,5 @@ La sitemap elenca solo la home; aggiornare `<lastmod>` quando cambia in modo imp
 
 Senza Python (serve Node): `npx http-server . -p 4010 -a 127.0.0.1 -c-1`
 
-- Sito KORE: http://127.0.0.1:4010/ (sito completo: http://127.0.0.1:4010/sito.html, inglese: `?lang=en`)
+- Sito KORE: http://127.0.0.1:4010/ (inglese: `?lang=en`)
 - Trust Center: http://127.0.0.1:4010/trust/
