@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#6315e8">
 <title>KORE — Richiedi una demo</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<!-- Pagina "solo richiesta demo" usata mentre il sito e' nascosto dietro la pagina Coming Soon.
-     Mostra il modulo "Richiedi una demo" del sito (sito.html#contatti) senza header, footer e
-     pulsante WhatsApp. sito.html NON viene modificato: qui lo si carica e si nascondono le parti in piu'. -->
+<!-- Pagina "solo richiesta demo".
+     Mostra il modulo "Richiedi una demo" del sito (/#contatti, la home index.html) senza header, footer e
+     pulsante WhatsApp. Il sito NON viene modificato: qui lo si carica e si nascondono le parti in piu'. -->
 <style>
  html,body{margin:0;height:100%;background:#6315e8;overflow:hidden}
  #f{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}
@@ -36,7 +36,7 @@
  function prep(){
   var w=f.contentWindow,d;try{d=f.contentDocument}catch(e){return}
   /* solo sulla pagina vera del modulo, non sul documento vuoto iniziale dell'iframe */
-  if(!d||!d.head||!/\/sito\.html/.test(d.URL)||!d.getElementById('dm-screen')||d.getElementById('solo-demo'))return;
+  if(!d||!d.head||!/^\/(index\.html)?$/.test(d.location.pathname)||!d.getElementById('dm-screen')||d.getElementById('solo-demo'))return;
   var s=d.createElement('style');s.id='solo-demo';s.textContent=CSS;d.head.appendChild(s);
   /* sempre viola: qui si ignora il tema scuro scelto sul sito (la preferenza salvata del sito non cambia) */
   var H=d.documentElement;function light(){if(H.classList.contains('theme-dark'))H.classList.remove('theme-dark')}
@@ -64,7 +64,7 @@
   setTimeout(function(){f.className='on'},60);
  }
  f.addEventListener('load',prep);
- f.src='/sito.html#contatti';
+ f.src='/#contatti';
  /* il modulo compare anche se l'evento load arriva tardi (font e immagini pesanti) */
  var tries=0,t=setInterval(function(){tries++;try{if(f.contentDocument&&f.contentDocument.readyState!=='loading'){prep()}}catch(e){}
   if(f.className==='on'||tries>100)clearInterval(t)},100);
