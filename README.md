@@ -20,9 +20,11 @@ And `trust/` goes **only** on site 2, never on site 1.
 
 **Never change or delete** the versioned Trust Center URLs (`/<documento>/v1-0/`), the short links (`/sla/`, `/dpa/`, `/<documento>/v1.0/`) and the PDFs in `trust/assets/pdf/`: signed contracts point to them.
 
-**Redirects (site 2):** short links like `/sla` already work through small redirect pages inside `trust/` (no server setup needed). For proper HTTP 301s, apply `trust-src/redirect-s3-routing-rules.json` as the S3 bucket's website routing rules (S3 + CloudFront).
+**Redirects (site 2):** short links like `/sla` already work through small redirect pages inside `trust/` (no server setup needed). Optional: for real HTTP 301s, the full list of redirects is in `trust-src/redirect-s3-routing-rules.json` (S3 routing-rules format); on Amplify the same redirects would go into "Rewrites and redirects".
 
-**CloudFront cache (both sites):** responses are cached at the edge for one year (`s-maxage=31536000`). After every deploy, create a CloudFront **invalidation for `/*`**; otherwise new pages, `robots.txt` and `sitemap.xml` are not served. See the SEO section below.
+**Hosting and cache (both sites):** both sites run on **AWS Amplify**, which refreshes its cache automatically on every deploy. **No CloudFront invalidation is needed.**
+
+**New branches:** start every branch from `main` (`git checkout -b <name> origin/main`), not from `Pranav`, as long as `Pranav` contains the web-analytics commits that are waiting for privacy approval: they must not reach `main` before that.
 
 ## This release: merging `Pranav` into `main` (21 October 2026)
 
@@ -36,7 +38,7 @@ What changes on each domain. Everything not listed stays exactly as it is.
 
 **DPA:** both versions must stay online: v1.1 is the current one; v1.0 is kept for contracts signed on it (the short link `/dpa` keeps pointing to v1.0). Never delete either.
 
-**Check after deploy (and after the CloudFront invalidation):**
+**Check after deploy:**
 - `https://kore-hub.otech.one/richiedi-demo/`: no sentence under "Vuoi vedere KORE in azione?", purple background.
 - `https://trust.kore-hub.otech.one/uso-ai/`: section 01 starts with "KORE utilizza l'intelligenza artificiale nei seguenti ambiti:".
 - `https://trust.kore-hub.otech.one/registro-modifiche/`: first line "21 ottobre 2026 – Uso dell'AI in KORE…".
@@ -161,13 +163,13 @@ Dominio e indirizzo definitivo della home: `https://kore-hub.otech.one/`. Tutti 
 **`robots.txt` e `sitemap.xml`:** non bloccare in `robots.txt` le pagine `noindex`, altrimenti Google non legge il `noindex`.
 La sitemap elenca solo la home; aggiornare `<lastmod>` quando cambia in modo importante.
 
-### Checklist il giorno del lancio (3 dicembre 2026)
+### Checklist del lancio (sito online dal 2 dicembre 2026)
 
-1. Rinominare `sito.html` in `index.html` (la coming soon viene sostituita) e aggiornare l'iframe di `richiedi-demo/` (vedi sopra).
-2. Aggiornare `<lastmod>` in `sitemap.xml`.
-3. Deploy, poi **invalidazione CloudFront su `/*`** (la cache è di un anno).
-4. Controllare `https://kore-hub.otech.one/robots.txt` e `/sitemap.xml` (devono rispondere 200).
-5. Search Console: aggiungere la proprietà del dominio `otech.one` (o `kore-hub.otech.one`), inviare `sitemap.xml`, "Controllo URL" sulla home e su `/?lang=en`, poi "Richiedi indicizzazione". Stessa cosa su Bing Webmaster Tools.
+1. ✅ Rinominare `sito.html` in `index.html` (la coming soon viene sostituita) e aggiornare l'iframe di `richiedi-demo/` (vedi sopra).
+2. ✅ Aggiornare `<lastmod>` in `sitemap.xml`.
+3. ✅ Deploy su Amplify (la cache si aggiorna da sola: nessuna invalidazione CloudFront).
+4. ✅ Controllare `https://kore-hub.otech.one/robots.txt` e `/sitemap.xml` (devono rispondere 200).
+5. Search Console: aggiungere una proprietà **con prefisso URL** per `https://kore-hub.otech.one/` (**non** una proprietà di dominio per `otech.one`: richiederebbe una modifica DNS su `otech.one`, che non si vuole fare). Verifica con il tag HTML o il file HTML caricato sul sito. Poi inviare `sitemap.xml`, "Controllo URL" sulla home e su `/?lang=en`, poi "Richiedi indicizzazione". Stessa cosa su Bing Webmaster Tools.
 6. Provare l'anteprima social: incollare `https://kore-hub.otech.one/` in LinkedIn Post Inspector e in un messaggio WhatsApp.
 7. Se `sito.html` era già stato indicizzato prima del lancio, dopo il rinomino risponde 404 e Google lo toglie da solo; la canonical della nuova home punta già a `/`.
 
