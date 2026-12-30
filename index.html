@@ -4790,8 +4790,8 @@ window.KORE_CRM_ENDPOINT='https://script.google.com/macros/s/AKfycbw_mSjCLV05HVD
   <div class="kf-cols">
    <div class="kf-col"><h4>Prodotti</h4><ul>
     <li><a href="./" id="kf-home">Kore</a></li>
-    <li><a href="https://allmessage.chat/" target="_blank" rel="noopener">Allmessage</a></li>
-    <li><a href="#contatti" id="kf-argo">Argo</a></li></ul></div>
+    <li><a href="https://allmessage.otech.one/" target="_blank" rel="noopener">Allmessage</a></li>
+    <li><a href="https://argo.otech.one/" target="_blank" rel="noopener">Argo</a></li></ul></div>
    <div class="kf-col"><h4>Seguici</h4><ul>
     <li><span data-kf-link="linkedin">LinkedIn</span></li>
     <li><span data-kf-link="instagram">Instagram</span></li></ul></div>
@@ -7810,9 +7810,6 @@ window.KORE_FOOTER_LINKS=window.KORE_FOOTER_LINKS||{
  var L=window.KORE_FOOTER_LINKS;
  document.querySelectorAll('#kf [data-kf-link]').forEach(function(sp){var u=String(L[sp.getAttribute('data-kf-link')]||'').trim();if(!u)return;
   var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=sp.textContent;sp.replaceWith(a)});
- /* Argo: porta alla pagina Richiedi una demo (stesso bottone dell'intestazione) */
- var argo=document.getElementById('kf-argo');if(argo)argo.addEventListener('click',function(e){e.preventDefault();var b=document.getElementById('book-demo');
-  if(b)b.click();var s=document.getElementById('dm-screen');if(s)try{s.scrollTo({top:0,behavior:'smooth'})}catch(x){s.scrollTop=0}});
  var home=document.getElementById('kf-home');
  if(home)home.addEventListener('click',function(e){var b=document.getElementById('brand-home');if(b){e.preventDefault();b.click()}});
  var wf=KoreWorkflow('kf'),scr=document.getElementById('dm-screen'),stage=document.getElementById('kf-stage');if(!wf||!scr||!stage)return;
